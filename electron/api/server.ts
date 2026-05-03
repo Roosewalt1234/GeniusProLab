@@ -5,6 +5,7 @@ import { logger } from '../utils/logger';
 import { extensionRegistry } from '../extensions/registry';
 import type { HostApiContext } from './context';
 import { handleAppRoutes } from './routes/app';
+import { handleAppModeRoutes } from './routes/app-mode';
 import { handleGatewayRoutes } from './routes/gateway';
 import { handleSettingsRoutes } from './routes/settings';
 import { handleProviderRoutes } from './routes/providers';
@@ -28,6 +29,7 @@ type RouteHandler = (
 
 const coreRouteHandlers: RouteHandler[] = [
   handleAppRoutes,
+  handleAppModeRoutes,
   handleGatewayRoutes,
   handleSettingsRoutes,
   handleProviderRoutes,
@@ -61,7 +63,7 @@ export function getHostApiToken(): string {
   return hostApiToken;
 }
 
-export function startHostApiServer(ctx: HostApiContext, port = getPort('CLAWX_HOST_API')): Server {
+export function startHostApiServer(ctx: HostApiContext, port = getPort('GENIUSPROLABS_HOST_API')): Server {
   // Generate a cryptographically random token for this session.
   hostApiToken = randomBytes(32).toString('hex');
 
@@ -120,7 +122,7 @@ export function startHostApiServer(ctx: HostApiContext, port = getPort('CLAWX_HO
       logger.error(
         `Host API server failed to bind port ${port}: ${error.message}. ` +
         'On Windows this is often caused by Hyper-V reserving the port range. ' +
-        `Set CLAWX_PORT_CLAWX_HOST_API env var to override the default port.`,
+        `Set GENIUSPROLABS_PORT_GENIUSPROLABS_HOST_API env var to override the default port.`,
       );
     } else {
       logger.error('Host API server error:', error);
