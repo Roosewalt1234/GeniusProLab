@@ -148,9 +148,11 @@ export function Sidebar() {
         <div className="my-1 h-px w-6 bg-border" />
 
         {/* Nav icons */}
-        {allItems.map((item) => (
-          <IconRailItem key={`${item.to}-${item.testId}`} item={item} />
-        ))}
+        {navGroups.flatMap((group, gi) =>
+          group.items.map((item, ii) => (
+            <IconRailItem key={`${gi}-${ii}`} item={item} />
+          ))
+        )}
 
         {/* Spacer */}
         <div className="flex-1" />
