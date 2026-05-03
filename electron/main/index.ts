@@ -645,6 +645,7 @@ if (gotTheLock) {
     }
     // Give Gateway stop a brief window, then force-exit.
     setTimeout(() => {
+      closeDb();
       process.exit(1);
     }, 3000).unref();
   };

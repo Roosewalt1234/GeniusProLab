@@ -22,7 +22,13 @@ export function getDb(): Database.Database {
   const dbPath = join(userDataDir, 'geniusprolabs.sqlite');
 
   _db = new Database(dbPath);
-  _db.exec(SCHEMA_SQL);
+  try {
+    _db.exec(SCHEMA_SQL);
+  } catch (err) {
+    _db.close();
+    _db = null;
+    throw err;
+  }
 
   return _db;
 }
