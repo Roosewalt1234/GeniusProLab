@@ -5,24 +5,8 @@
  */
 import type { IncomingMessage, ServerResponse } from 'http';
 import type { HostApiContext } from '../context';
-import { sendJson } from '../route-utils';
+import { parseJsonBody, sendJson } from '../route-utils';
 import { getSetting, setSetting } from '../../utils/store';
-
-function readBody<T>(req: IncomingMessage): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const chunks: string[] = [];
-    req.on('data', (chunk: unknown) => chunks.push(String(chunk)));
-    req.on('end', () => {
-      try {
-        const raw = chunks.join('').trim();
-        resolve(raw ? (JSON.parse(raw) as T) : ({} as T));
-      } catch (e) {
-        reject(e);
-      }
-    });
-    req.on('error', reject);
-  });
-}
 
 export async function handleAppModeRoutes(
   req: IncomingMessage,
@@ -39,15 +23,25 @@ export async function handleAppModeRoutes(
   }
 
   if (req.method === 'PUT') {
-    const body = await readBody<{ mode: 'solo' | 'business' }>(req);
-    const mode = body.mode === 'business' ? 'business' : 'solo';
-    await setSetting('appMode', mode);
-    if (mode === 'business') {
-      await setSetting('businessModeEverUnlocked', true);
+    try {
+      const body = await parseJsonBody<{ mode: 'solo' | 'business' }>(req);
+      if (!body || typeof body !== 'object') {
+        sendJson(res, 400, { success: false, error: 'Body must be a JSON object' });
+        return true;
+      }
+      const mode = body.mode === 'business' ? 'business' : 'solo';
+      await setSetting('appMode', mode);
+      if (mode === 'business') {
+        await setSetting('businessModeEverUnlocked', true);
+      }
+      sendJson(res, 200, { ok: true, mode });
+    } catch (err) {
+      sendJson(res, 500, { success: false, error: String(err) });
     }
-    sendJson(res, 200, { ok: true, mode });
     return true;
   }
 
-  return false;
+  // Method not supported
+  sendJson(res, 405, { success: false, error: 'Method Not Allowed' });
+  return true;
 }
