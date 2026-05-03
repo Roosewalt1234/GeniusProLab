@@ -21,6 +21,7 @@ import { Setup } from './pages/Setup';
 import { useSettingsStore } from './stores/settings';
 import { useGatewayStore } from './stores/gateway';
 import { useProviderStore } from './stores/providers';
+import { useAppModeStore } from './stores/app-mode';
 import { applyGatewayTransportPreference } from './lib/api-client';
 import { rendererExtensionRegistry } from './extensions/registry';
 import { loadExternalRendererExtensions } from './extensions/_ext-bridge.generated';
@@ -102,6 +103,7 @@ function App() {
   const devModeUnlocked = useSettingsStore((state) => state.devModeUnlocked);
   const initGateway = useGatewayStore((state) => state.init);
   const initProviders = useProviderStore((state) => state.init);
+  const initAppMode = useAppModeStore((state) => state.init);
 
   useEffect(() => {
     initSettings();
@@ -123,6 +125,10 @@ function App() {
   useEffect(() => {
     initProviders();
   }, [initProviders]);
+
+  useEffect(() => {
+    initAppMode();
+  }, [initAppMode]);
 
   // Redirect to setup wizard if not complete
   useEffect(() => {
