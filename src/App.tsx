@@ -19,6 +19,8 @@ import { Dreams } from './pages/Dreams';
 import { Settings } from './pages/Settings';
 import { Setup } from './pages/Setup';
 import { Dashboard } from './pages/Dashboard';
+import { Goals } from './pages/Goals';
+import { Tasks } from './pages/Tasks';
 import { useSettingsStore } from './stores/settings';
 import { useGatewayStore } from './stores/gateway';
 import { useProviderStore } from './stores/providers';
@@ -204,8 +206,8 @@ function App() {
             <Route path="/dreams"     element={devModeUnlocked ? <Dreams /> : <Navigate to="/" replace />} />
             <Route path="/settings/*" element={<Settings />} />
             <Route path="/inbox"      element={<Dashboard />} />
-            <Route path="/goals"      element={<Dashboard />} />
-            <Route path="/tasks"      element={<Dashboard />} />
+            <Route path="/goals"      element={<Goals />} />
+            <Route path="/tasks"      element={<Tasks />} />
             <Route path="/org-chart"  element={<Dashboard />} />
             <Route path="/budget"     element={<Dashboard />} />
             {extraRoutes.map((r) => (
