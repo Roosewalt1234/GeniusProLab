@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { useSettingsStore } from '@/stores/settings';
 import { useGatewayStore } from '@/stores/gateway';
+import { useAppModeStore } from '@/stores/app-mode';
 import { useUpdateStore } from '@/stores/update';
 import { UpdateSettings } from '@/components/settings/UpdateSettings';
 import {
@@ -80,6 +81,7 @@ export function Settings() {
   } = useSettingsStore();
 
   const { status: gatewayStatus, restart: restartGateway } = useGatewayStore();
+  const { isBusinessMode, setMode } = useAppModeStore();
   const currentVersion = useUpdateStore((state) => state.currentVersion);
   const updateSetAutoDownload = useUpdateStore((state) => state.setAutoDownload);
   const [controlUiInfo, setControlUiInfo] = useState<ControlUiInfo | null>(null);
@@ -489,6 +491,36 @@ export function Settings() {
 
         {/* Content Area */}
         <div className="flex-1 overflow-y-auto pr-2 pb-10 min-h-0 -mr-2 space-y-12">
+
+          {/* App Mode */}
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold">App Mode</h2>
+            <div className="flex items-center justify-between rounded-lg border border-border p-4">
+              <div>
+                <p className="text-sm font-medium">
+                  {isBusinessMode ? '🟣 Business Mode' : '🟢 Solo Mode'}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {isBusinessMode
+                    ? 'Full company orchestration: goals, tasks, org chart, budgets, approvals.'
+                    : 'Clean personal assistant. Unlock Business Mode to run your AI company.'}
+                </p>
+              </div>
+              <button
+                data-testid="mode-toggle"
+                onClick={() => void setMode(isBusinessMode ? 'solo' : 'business')}
+                className={cn(
+                  'ml-4 shrink-0 rounded-md px-4 py-2 text-xs font-bold transition-colors',
+                  isBusinessMode
+                    ? 'bg-muted text-muted-foreground hover:bg-muted/80'
+                    : 'bg-primary text-primary-foreground hover:opacity-90',
+                )}
+              >
+                {isBusinessMode ? 'Switch to Solo Mode' : '⚡ Unlock Business Mode'}
+              </button>
+            </div>
+          </div>
+          <Separator />
 
           {/* Appearance */}
           <div>
@@ -1098,7 +1130,7 @@ export function Settings() {
                 <Button
                   variant="link"
                   className="h-auto p-0 text-sm text-blue-500 hover:text-blue-600 font-medium"
-                  onClick={() => window.electron.openExternal('https://github.com/ValueCell-ai/ClawX')}
+                  onClick={() => window.electron.openExternal('https://github.com/ValueCell-ai/GeniusProLabs')}
                 >
                   {t('about.github')}
                 </Button>

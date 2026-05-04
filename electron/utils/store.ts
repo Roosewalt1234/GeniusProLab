@@ -15,7 +15,7 @@ let settingsStoreInstance: any = null;
  * Generate a random token for gateway authentication
  */
 function generateToken(): string {
-  return `clawx-${randomBytes(16).toString('hex')}`;
+  return `geniusprolabs-${randomBytes(16).toString('hex')}`;
 }
 
 /**
@@ -49,8 +49,12 @@ export interface AppSettings {
   skippedVersions: string[];
 
   // UI State
-  sidebarCollapsed: boolean;
+  sidebarExpanded: boolean;
   devModeUnlocked: boolean;
+
+  // App Mode
+  appMode: 'solo' | 'business';
+  businessModeEverUnlocked: boolean;
 
   // Presets
   selectedBundles: string[];
@@ -100,8 +104,12 @@ function createDefaultSettings(): AppSettings {
     skippedVersions: [],
 
     // UI State
-    sidebarCollapsed: false,
+    sidebarExpanded: false,
     devModeUnlocked: false,
+
+    // App Mode
+    appMode: 'solo',
+    businessModeEverUnlocked: false,
 
     // Presets
     selectedBundles: ['productivity', 'developer'],

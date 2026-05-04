@@ -18,9 +18,11 @@ import { Cron } from './pages/Cron';
 import { Dreams } from './pages/Dreams';
 import { Settings } from './pages/Settings';
 import { Setup } from './pages/Setup';
+import { Dashboard } from './pages/Dashboard';
 import { useSettingsStore } from './stores/settings';
 import { useGatewayStore } from './stores/gateway';
 import { useProviderStore } from './stores/providers';
+import { useAppModeStore } from './stores/app-mode';
 import { applyGatewayTransportPreference } from './lib/api-client';
 import { rendererExtensionRegistry } from './extensions/registry';
 import { loadExternalRendererExtensions } from './extensions/_ext-bridge.generated';
@@ -102,6 +104,7 @@ function App() {
   const devModeUnlocked = useSettingsStore((state) => state.devModeUnlocked);
   const initGateway = useGatewayStore((state) => state.init);
   const initProviders = useProviderStore((state) => state.init);
+  const initAppMode = useAppModeStore((state) => state.init);
 
   useEffect(() => {
     initSettings();
@@ -123,6 +126,10 @@ function App() {
   useEffect(() => {
     initProviders();
   }, [initProviders]);
+
+  useEffect(() => {
+    initAppMode();
+  }, [initAppMode]);
 
   // Redirect to setup wizard if not complete
   useEffect(() => {
@@ -187,14 +194,20 @@ function App() {
 
           {/* Main application routes */}
           <Route element={<MainLayout />}>
-            <Route path="/" element={<Chat />} />
-            <Route path="/models" element={<Models />} />
-            <Route path="/agents" element={<Agents />} />
-            <Route path="/channels" element={<Channels />} />
-            <Route path="/skills" element={<Skills />} />
-            <Route path="/cron" element={<Cron />} />
-            <Route path="/dreams" element={devModeUnlocked ? <Dreams /> : <Navigate to="/" replace />} />
+            <Route path="/"           element={<Dashboard />} />
+            <Route path="/chat"       element={<Chat />} />
+            <Route path="/models"     element={<Models />} />
+            <Route path="/agents"     element={<Agents />} />
+            <Route path="/channels"   element={<Channels />} />
+            <Route path="/skills"     element={<Skills />} />
+            <Route path="/cron"       element={<Cron />} />
+            <Route path="/dreams"     element={devModeUnlocked ? <Dreams /> : <Navigate to="/" replace />} />
             <Route path="/settings/*" element={<Settings />} />
+            <Route path="/inbox"      element={<Dashboard />} />
+            <Route path="/goals"      element={<Dashboard />} />
+            <Route path="/tasks"      element={<Dashboard />} />
+            <Route path="/org-chart"  element={<Dashboard />} />
+            <Route path="/budget"     element={<Dashboard />} />
             {extraRoutes.map((r) => (
               <Route key={r.path} path={r.path} element={<r.component />} />
             ))}

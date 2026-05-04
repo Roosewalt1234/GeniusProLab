@@ -11,7 +11,7 @@ describe('Settings Store', () => {
     useSettingsStore.setState({
       theme: 'system',
       language: 'en',
-      sidebarCollapsed: false,
+      sidebarExpanded: false,
       devModeUnlocked: false,
       gatewayAutoStart: true,
       gatewayPort: 18789,
@@ -26,7 +26,7 @@ describe('Settings Store', () => {
   it('should have default values', () => {
     const state = useSettingsStore.getState();
     expect(state.theme).toBe('system');
-    expect(state.sidebarCollapsed).toBe(false);
+    expect(state.sidebarExpanded).toBe(false);
     expect(state.gatewayAutoStart).toBe(true);
   });
   
@@ -37,9 +37,9 @@ describe('Settings Store', () => {
   });
   
   it('should toggle sidebar collapsed state', () => {
-    const { setSidebarCollapsed } = useSettingsStore.getState();
-    setSidebarCollapsed(true);
-    expect(useSettingsStore.getState().sidebarCollapsed).toBe(true);
+    const { setSidebarExpanded } = useSettingsStore.getState();
+    setSidebarExpanded(true);
+    expect(useSettingsStore.getState().sidebarExpanded).toBe(true);
   });
   
   it('should unlock dev mode', () => {
