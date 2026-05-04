@@ -5,33 +5,33 @@ vi.mock('@electron/utils/store', () => ({
   setSetting: vi.fn(),
 }));
 
+vi.mock('../../electron/api/route-utils', () => ({
+  parseJsonBody: vi.fn(),
+  sendJson: vi.fn(),
+  setCorsHeaders: vi.fn(),
+  requireJsonContentType: vi.fn(),
+}));
+
 import { getSetting, setSetting } from '../../electron/utils/store';
+import { parseJsonBody, sendJson } from '../../electron/api/route-utils';
 import { handleAppModeRoutes } from '../../electron/api/routes/app-mode';
 import type { IncomingMessage, ServerResponse } from 'http';
 
-function makeReq(method: string, pathname: string, body?: object): IncomingMessage {
-  const req = {
+function makeReq(method: string, pathname: string): IncomingMessage {
+  return {
     method,
     url: `http://localhost${pathname}`,
-    on: vi.fn((event: string, cb: (chunk?: unknown) => void) => {
-      if (event === 'data' && body) cb(JSON.stringify(body));
-      if (event === 'end') cb();
-    }),
     headers: { 'content-type': 'application/json' },
   } as unknown as IncomingMessage;
-  return req;
 }
 
-function makeRes() {
-  const chunks: string[] = [];
-  const res = {
+function makeRes(): ServerResponse {
+  return {
     writeHead: vi.fn(),
-    end: vi.fn((data: string) => chunks.push(data)),
+    end: vi.fn(),
     getHeader: vi.fn(),
     setHeader: vi.fn(),
-    _body: () => JSON.parse(chunks.join('')),
-  };
-  return res as unknown as ServerResponse & { _body: () => unknown };
+  } as unknown as ServerResponse;
 }
 
 describe('handleAppModeRoutes', () => {
@@ -47,8 +47,9 @@ describe('handleAppModeRoutes', () => {
   });
 
   it('PUT /api/app-mode updates mode to business', async () => {
-    vi.mocked(setSetting).mockResolvedValueOnce(undefined);
-    const req = makeReq('PUT', '/api/app-mode', { mode: 'business' });
+    vi.mocked(parseJsonBody).mockResolvedValueOnce({ mode: 'business' });
+    vi.mocked(setSetting).mockResolvedValue(undefined);
+    const req = makeReq('PUT', '/api/app-mode');
     const res = makeRes();
     const handled = await handleAppModeRoutes(req, res, new URL('http://localhost/api/app-mode'), {} as never);
     expect(handled).toBe(true);
