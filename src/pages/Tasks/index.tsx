@@ -33,14 +33,27 @@ export function Tasks() {
   useEffect(() => { void fetchAll(); }, [fetchAll]);
 
   async function handleMove(task: Task, newStatus: TaskStatus) {
-    await hostApiFetch(`/api/tasks/${task.id}`, { method: 'PUT', body: JSON.stringify({ status: newStatus }) });
+    const prevTasks = tasks;
+    const prevSelected = selectedTask;
+    // Optimistic update
     setTasks((prev) => prev.map((t) => t.id === task.id ? { ...t, status: newStatus } : t));
     if (selectedTask?.id === task.id) setSelectedTask({ ...task, status: newStatus });
+    try {
+      await hostApiFetch(`/api/tasks/${task.id}`, { method: 'PUT', body: JSON.stringify({ status: newStatus }) });
+    } catch {
+      // Revert on failure
+      setTasks(prevTasks);
+      setSelectedTask(prevSelected);
+    }
   }
 
   async function handleCreate(data: { title: string; description: string; assigned_agent: string; priority: string; needs_approval: boolean; goal_id: number | null }) {
-    const res = await hostApiFetch('/api/tasks', { method: 'POST', body: JSON.stringify(data) });
-    if (res.ok && res.json) setTasks((prev) => [res.json as Task, ...prev]);
+    try {
+      const res = await hostApiFetch('/api/tasks', { method: 'POST', body: JSON.stringify(data) });
+      if (res.ok && res.json) setTasks((prev) => [res.json as Task, ...prev]);
+    } catch (err) {
+      throw err; // re-throw so NewTaskDialog can show the error to the user
+    }
   }
 
   async function handleDelete(id: number) {

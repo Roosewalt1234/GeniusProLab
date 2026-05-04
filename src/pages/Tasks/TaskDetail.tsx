@@ -20,6 +20,7 @@ export function TaskDetail({ task, onClose, onDelete }: TaskDetailProps) {
   useEffect(() => {
     if (!task) return;
     setComments([]);
+    setNewComment('');
     hostApiFetch(`/api/tasks/${task.id}/comments`, { method: 'GET' })
       .then((r) => setComments((r.json as Comment[]) ?? []))
       .catch(() => { /* silent */ });
