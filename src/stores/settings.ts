@@ -35,7 +35,7 @@ interface SettingsState {
   autoDownloadUpdate: boolean;
 
   // UI State
-  sidebarCollapsed: boolean;
+  sidebarExpanded: boolean;
   devModeUnlocked: boolean;
 
   // Setup
@@ -59,7 +59,7 @@ interface SettingsState {
   setUpdateChannel: (channel: UpdateChannel) => void;
   setAutoCheckUpdate: (value: boolean) => void;
   setAutoDownloadUpdate: (value: boolean) => void;
-  setSidebarCollapsed: (value: boolean) => void;
+  setSidebarExpanded: (value: boolean) => void;
   setDevModeUnlocked: (value: boolean) => void;
   markSetupComplete: () => void;
   resetSettings: () => void;
@@ -82,7 +82,7 @@ const defaultSettings = {
   updateChannel: 'stable' as UpdateChannel,
   autoCheckUpdate: true,
   autoDownloadUpdate: false,
-  sidebarCollapsed: false,
+  sidebarExpanded: false,
   devModeUnlocked: false,
   setupComplete: false,
 };
@@ -166,7 +166,7 @@ export const useSettingsStore = create<SettingsState>()(
       setUpdateChannel: (updateChannel) => set({ updateChannel }),
       setAutoCheckUpdate: (autoCheckUpdate) => set({ autoCheckUpdate }),
       setAutoDownloadUpdate: (autoDownloadUpdate) => set({ autoDownloadUpdate }),
-      setSidebarCollapsed: (sidebarCollapsed) => set({ sidebarCollapsed }),
+      setSidebarExpanded: (sidebarExpanded) => set({ sidebarExpanded }),
       setDevModeUnlocked: (devModeUnlocked) => {
         set({ devModeUnlocked });
         void hostApiFetch('/api/settings/devModeUnlocked', {
@@ -178,7 +178,7 @@ export const useSettingsStore = create<SettingsState>()(
       resetSettings: () => set(defaultSettings),
     }),
     {
-      name: 'clawx-settings',
+      name: 'geniusprolabs-settings',
     }
   )
 );

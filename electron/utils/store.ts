@@ -49,7 +49,7 @@ export interface AppSettings {
   skippedVersions: string[];
 
   // UI State
-  sidebarCollapsed: boolean;
+  sidebarExpanded: boolean;
   devModeUnlocked: boolean;
 
   // App Mode
@@ -104,7 +104,7 @@ function createDefaultSettings(): AppSettings {
     skippedVersions: [],
 
     // UI State
-    sidebarCollapsed: false,
+    sidebarExpanded: false,
     devModeUnlocked: false,
 
     // App Mode

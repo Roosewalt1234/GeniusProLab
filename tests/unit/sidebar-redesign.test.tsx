@@ -43,8 +43,8 @@ const businessMode = {
 };
 
 const collapsedSettings = {
-  sidebarCollapsed: false,
-  setSidebarCollapsed: vi.fn(),
+  sidebarExpanded: false,
+  setSidebarExpanded: vi.fn(),
 };
 
 describe('Sidebar', () => {

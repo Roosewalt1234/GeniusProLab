@@ -1,7 +1,7 @@
 /**
  * Sidebar — Collapsible Icon Rail + Expandable Panel
  * Icon rail (44px) is always visible.
- * Expanded panel (130px) toggles open/closed via sidebarCollapsed setting.
+ * Expanded panel (130px) toggles open/closed via sidebarExpanded setting.
  * Nav items are mode-aware (Solo vs Business).
  */
 import { NavLink } from 'react-router-dom';
@@ -131,7 +131,7 @@ function PanelNavItem({ item }: { item: NavItem }) {
 
 export function Sidebar() {
   const { isBusinessMode } = useAppModeStore();
-  const { sidebarCollapsed, setSidebarCollapsed } = useSettingsStore();
+  const { sidebarExpanded, setSidebarExpanded } = useSettingsStore();
 
   const navGroups = isBusinessMode ? BUSINESS_NAV : SOLO_NAV;
   const allItems = navGroups.flatMap((g) => g.items);
@@ -164,17 +164,17 @@ export function Sidebar() {
 
         {/* Expand/collapse toggle */}
         <button
-          onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+          onClick={() => setSidebarExpanded(!sidebarExpanded)}
           className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-black/10 dark:hover:bg-white/10 hover:text-foreground transition-colors"
-          title={sidebarCollapsed ? 'Collapse sidebar' : 'Expand sidebar'}
+          title={sidebarExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
           data-testid="sidebar-toggle"
         >
-          {sidebarCollapsed ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+          {sidebarExpanded ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
         </button>
       </div>
 
-      {/* ── Expanded panel (visible when sidebarCollapsed=true) ── */}
-      {sidebarCollapsed && (
+      {/* ── Expanded panel (visible when sidebarExpanded=true) ── */}
+      {sidebarExpanded && (
         <div className="flex w-32 flex-col gap-0.5 overflow-y-auto py-2 px-1.5">
           {navGroups.map((group, gi) => (
             <div key={gi}>
