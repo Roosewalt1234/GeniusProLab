@@ -55,7 +55,6 @@ export function Goals() {
   }
 
   const rootGoals = goals.filter((g) => g.parent_id === null);
-  const childGoals = (parentId: number) => goals.filter((g) => g.parent_id === parentId);
 
   return (
     <div className="flex h-full flex-col gap-4" data-testid="goals-page">
@@ -82,7 +81,7 @@ export function Goals() {
         {!loading && !error && rootGoals.length > 0 && (
           <div className="py-2">
             {rootGoals.map((goal) => (
-              <GoalItem key={goal.id} goal={goal} children={childGoals(goal.id)}
+              <GoalItem key={goal.id} goal={goal} allGoals={goals}
                 onAddChild={(parentId) => { setEditGoal(null); setDefaultParentId(parentId); setDialogOpen(true); }}
                 onEdit={(g) => { setEditGoal(g); setDefaultParentId(null); setDialogOpen(true); }}
                 onDelete={handleDelete}

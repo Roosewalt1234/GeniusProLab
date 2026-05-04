@@ -17,15 +17,16 @@ export interface GoalData {
 
 interface GoalItemProps {
   goal: GoalData;
-  children: GoalData[];
+  allGoals: GoalData[];
   depth?: number;
   onAddChild: (parentId: number) => void;
   onEdit: (goal: GoalData) => void;
   onDelete: (id: number) => void;
 }
 
-export function GoalItem({ goal, children, depth = 0, onAddChild, onEdit, onDelete }: GoalItemProps) {
+export function GoalItem({ goal, allGoals, depth = 0, onAddChild, onEdit, onDelete }: GoalItemProps) {
   const [expanded, setExpanded] = useState(true);
+  const children = allGoals.filter((g) => g.parent_id === goal.id);
   const hasChildren = children.length > 0;
 
   return (
@@ -57,7 +58,7 @@ export function GoalItem({ goal, children, depth = 0, onAddChild, onEdit, onDele
       {expanded && hasChildren && (
         <div>
           {children.map((child) => (
-            <GoalItem key={child.id} goal={child} children={[]} depth={(depth ?? 0) + 1} onAddChild={onAddChild} onEdit={onEdit} onDelete={onDelete} />
+            <GoalItem key={child.id} goal={child} allGoals={allGoals} depth={(depth ?? 0) + 1} onAddChild={onAddChild} onEdit={onEdit} onDelete={onDelete} />
           ))}
         </div>
       )}
