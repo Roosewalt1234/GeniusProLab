@@ -1,5 +1,5 @@
 export interface ActivityEvent {
-  id: string | number;
+  id: number;
   summary: string;
   agent_id: string;
   event_type: string;

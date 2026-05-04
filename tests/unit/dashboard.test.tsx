@@ -43,9 +43,9 @@ describe('ActivityFeed', () => {
 
   it('renders events', () => {
     render(<MemoryRouter><ActivityFeed events={[
-      { id: 'e1', summary: 'Blog post done', agent_id: 'a1', event_type: 'task_done', recorded_at: new Date().toISOString() },
+      { id: 1, summary: 'Blog post done', agent_id: 'a1', event_type: 'task_done', recorded_at: new Date().toISOString() },
     ]} /></MemoryRouter>);
-    expect(screen.getByTestId('activity-event-e1')).toBeInTheDocument();
+    expect(screen.getByTestId('activity-event-1')).toBeInTheDocument();
     expect(screen.getByText('Blog post done')).toBeInTheDocument();
   });
 });
