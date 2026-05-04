@@ -19,6 +19,7 @@ import { handleFileRoutes } from './routes/files';
 import { handleSessionRoutes } from './routes/sessions';
 import { handleCronRoutes } from './routes/cron';
 import { handleDiagnosticsRoutes } from './routes/diagnostics';
+import { handleGoalRoutes } from './routes/goals';
 import { sendJson, setCorsHeaders, requireJsonContentType } from './route-utils';
 
 type RouteHandler = (
@@ -32,6 +33,7 @@ const coreRouteHandlers: RouteHandler[] = [
   handleAppRoutes,
   handleAppModeRoutes,
   handleDashboardRoutes,
+  handleGoalRoutes,
   handleGatewayRoutes,
   handleSettingsRoutes,
   handleProviderRoutes,
