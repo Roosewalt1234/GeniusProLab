@@ -189,7 +189,8 @@ export function updateGoal(
   params: Partial<Pick<GoalRow, 'title' | 'description' | 'status' | 'parent_id'>>,
 ): GoalRow | undefined {
   const db = getDb();
-  const fields = Object.keys(params).map((k) => `${k} = @${k}`).join(', ');
+  const ALLOWED = new Set<string>(['title', 'description', 'status', 'parent_id']);
+  const fields = Object.keys(params).filter((k) => ALLOWED.has(k)).map((k) => `${k} = @${k}`).join(', ');
   if (!fields) return db.prepare('SELECT * FROM goals WHERE id = ?').get(id) as GoalRow | undefined;
   db.prepare(`UPDATE goals SET ${fields}, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = @id`)
     .run({ ...params, id });
@@ -244,7 +245,8 @@ export function updateTask(
   params: Partial<Pick<TaskRow, 'title' | 'description' | 'assigned_agent' | 'status' | 'priority' | 'needs_approval' | 'approval_status' | 'goal_id'>>,
 ): TaskRow | undefined {
   const db = getDb();
-  const fields = Object.keys(params).map((k) => `${k} = @${k}`).join(', ');
+  const ALLOWED = new Set<string>(['title', 'description', 'assigned_agent', 'status', 'priority', 'needs_approval', 'approval_status', 'goal_id']);
+  const fields = Object.keys(params).filter((k) => ALLOWED.has(k)).map((k) => `${k} = @${k}`).join(', ');
   if (!fields) return db.prepare('SELECT * FROM tasks WHERE id = ?').get(id) as TaskRow | undefined;
   db.prepare(`UPDATE tasks SET ${fields}, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = @id`)
     .run({ ...params, id });
